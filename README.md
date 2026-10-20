@@ -4,6 +4,7 @@
 
 ## 已实现
 
+- 门店账号登录：服务端验证、12 小时会话、退出登录、错误提示与登录尝试限流。
 - 营业首页：今日营业额、收款分类、在岗技师、剩余计时、待开始订单。
 - 员工：只填写姓名添加；无个人密码上班、下班；撤回无订单的误打卡。
 - 单项目开单：项目 → 时长 → 技师 → 加价 / 临时改价 → 组合付款。
@@ -31,14 +32,19 @@ npm run build
 ```sh
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_white_ogun.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_flowery_toad_men.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_spooky_magdalene.sql
 npm start
 ```
 
 浏览器访问终端显示的本地地址。若继续开发可运行 `npm run dev`，使用相同的本地数据库。
 
+登录功能需要配置 `SHOP_LOGIN_USERNAME` 与 `SHOP_LOGIN_PASSWORD_HASH`。线上使用 Sites 的运行时密钥；本地开发使用未提交的 `.dev.vars`（构建后预览放在 `dist/server/.dev.vars`）。密码校验格式由 `lib/shop-auth.mjs` 的 `passwordVerifier()` 生成，为带随机盐的 PBKDF2-SHA256 校验值，不是明文密码。不要将真实账号密码或校验值提交到 Git。
+
 ## 数据与访问
 
-线上私有网站使用平台店主访问权限；店内可以共用一台已登录的 iPad，员工打卡不需要个人密码。**店主私有访问不等于店内角色隔离**。独立的老板 / 店长 / 员工身份和改价验证尚待用户确定，当前只适合由获授权的店主监督试用。
+线上私有网站使用平台店主访问权限，并新增门店账号登录；店内可以共用一台已登录的 iPad，员工打卡不需要个人密码。**门店共用登录不等于店内角色隔离**。独立的老板 / 店长 / 员工身份和改价验证尚待用户确定，当前只适合由获授权的店主监督试用。
+
+登录会话采用 32 字节随机凭证，仅其 SHA-256 摘要保存在数据库。浏览器凭证使用 HttpOnly、SameSite=Strict、线上 Secure 的 Cookie，12 小时后到期；退出时从服务端删除该会话。未登录 / 伪造 / 到期 / 已退出的会话不能读取或修改营业数据。登录接口对每分钟的尝试次数设限。账号密码不存入 localStorage。
 
 正式记录保存于云端数据库，不存入浏览器 localStorage。员工、项目、出勤与订单逐条保存；当次写入以事务和版本号保护。计时状态由持久化时间戳决定，不依赖页面定时器持续运行。断网时暂停写操作，恢复后重新获取数据。线上与本地预览数据库相互独立，本地测试数据不会发布。
 

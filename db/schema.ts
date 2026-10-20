@@ -10,3 +10,15 @@ export const shopRecords = sqliteTable('shop_records', {
   id: text('id').notNull(),
   data: text('data').notNull(),
 }, table => [primaryKey({columns:[table.collection,table.id]})]);
+
+export const shopSessions = sqliteTable('shop_sessions', {
+  tokenHash: text('token_hash').primaryKey(),
+  username: text('username').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+});
+
+export const shopLoginLimits = sqliteTable('shop_login_limits', {
+  id: integer('id').primaryKey(),
+  attempts: integer('attempts').notNull(),
+  resetAt: integer('reset_at').notNull(),
+});

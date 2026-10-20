@@ -57,3 +57,6 @@ next-env.d.ts
 
 # Local TypeScript cache
 *.tsbuildinfo
+
+# Local runtime secrets
+.dev.vars*

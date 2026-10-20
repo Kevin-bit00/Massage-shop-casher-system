@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { initialState, transition } from '../../../lib/engine.mjs';
+import { getSession } from '../../../lib/shop-auth.mjs';
 export const dynamic='force-dynamic';
 const headers={'Cache-Control':'no-store'};
 async function read() {
@@ -19,10 +20,16 @@ async function read() {
   }
   return {revision:row.revision,state,serverNow:Date.now()};
 }
-export async function GET() {
+export async function GET(request:Request) {
+  try {
+    if(!await getSession(request,env)) return Response.json({error:'请先登录。'},{status:401,headers});
+  } catch {return Response.json({error:'登录服务暂不可用。'},{status:503,headers});}
   try {return Response.json(await read(),{headers});} catch {return Response.json({error:'数据库暂不可用，请稍后重试；未写入任何收款。'},{status:503,headers});}
 }
 export async function POST(request:Request) {
+  try {
+    if(!await getSession(request,env)) return Response.json({error:'请先登录。'},{status:401,headers});
+  } catch {return Response.json({error:'登录服务暂不可用。'},{status:503,headers});}
   const origin=request.headers.get('origin');
   if(origin&&origin!==new URL(request.url).origin) return Response.json({error:'不允许跨站操作'},{status:403,headers});
   try {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./login.css";
 
 export const metadata: Metadata = {
   title: "按摩店 · 收银工作台",
