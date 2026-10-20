@@ -12,27 +12,27 @@ export function SessionGate({children}) {
     fetch('/api/auth', {cache:'no-store'})
       .then(async response => {
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || '无法检查登录状态');
+        if (!response.ok) throw new Error(result.error || 'Could not check login');
         if (alive) setStatus(result.authenticated ? 'ready' : 'login');
       })
       .catch(() => {
-        if (alive) {setStatus('login'); setMessage('暂时无法连接，请检查网络后重试。');}
+        if (alive) {setStatus('login'); setMessage('Could not connect. Check your internet and try again.');}
       });
     return () => {alive = false;};
   }, []);
 
-  const expired = () => {setStatus('login'); setMessage('登录已失效，请重新登录。');};
+  const expired = () => {setStatus('login'); setMessage('Your login has ended. Please log in again.');};
   async function logout() {
     try {
       const response = await fetch('/api/auth', {method:'DELETE'});
       if (!response.ok) throw new Error();
-      setMessage('已安全退出登录。');
+      setMessage('You have logged out.');
       setStatus('login');
     } catch {return false;}
     return true;
   }
 
-  if (status === 'checking') return <div className="login-check" role="status"><Leaf size={38}/><p>正在检查登录状态…</p></div>;
+  if (status === 'checking') return <div className="login-check" role="status"><Leaf size={38}/><p>Checking login…</p></div>;
   if (status === 'ready') return children({onSessionExpired:expired, onLogout:logout});
   return <LoginPanel message={message} onLogin={() => {setMessage(''); setStatus('ready');}}/>;
 }
@@ -54,35 +54,35 @@ export default function LoginPanel({message, onLogin}) {
         body:JSON.stringify({username, password}),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || '登录失败，请重试。');
+      if (!response.ok) throw new Error(result.error || 'Could not log in. Please try again.');
       setPassword('');
       onLogin();
-    } catch (failure) {setError(failure.message || '连接失败，请检查网络后重试。');}
+    } catch (failure) {setError(failure.message || 'Could not connect. Check your internet and try again.');}
     finally {setBusy(false);}
   }
 
   return <div className="login-page">
-    <section className="login-story" aria-label="按摩店收银管理系统">
-      <div className="login-brand"><span><Leaf size={25}/></span><div><strong>按摩店</strong><small>收银管理工作台</small></div></div>
-      <div className="login-story-copy"><span className="login-eyebrow">A CALMER WAY TO WORK</span><h1>让每一刻，<br/>从容有序。</h1><p>照顾好每一位客人，<br/>也记下今天的每一份努力。</p></div>
+    <section className="login-story" aria-label="Massage Shop workspace">
+      <div className="login-brand"><span><Leaf size={25}/></span><div><strong>Massage Shop</strong><small>Shop workspace</small></div></div>
+      <div className="login-story-copy"><span className="login-eyebrow">A CALMER WAY TO WORK</span><h1>A calmer day,<br/>one step at a time.</h1><p>Care for your customers.<br/>Keep track of your day.</p></div>
       <div className="login-art" aria-hidden="true"><div className="login-orbit orbit-one"/><div className="login-orbit orbit-two"/><div className="login-orbit orbit-three"/><Leaf size={150} strokeWidth={.8}/></div>
-      <div className="login-story-footer"><span/>一家店，一份安心。</div>
+      <div className="login-story-footer"><span/>Your shop. Your peace of mind.</div>
     </section>
     <section className="login-form-area">
-      <div className="login-mobile-brand"><Leaf size={25}/><strong>按摩店 · 收银工作台</strong></div>
+      <div className="login-mobile-brand"><Leaf size={25}/><strong>Massage Shop · Workspace</strong></div>
       <div className="login-form-card">
         <div className="login-welcome-icon"><LockKeyhole size={24} strokeWidth={1.5}/></div>
         <span className="login-eyebrow">WELCOME BACK</span>
-        <h2>欢迎回来</h2><p className="login-description">登录工作台，开始今天的营业。</p>
+        <h2>Welcome back</h2><p className="login-description">Log in to start your day.</p>
         <form method="post" onSubmit={submit}>
-          <label className="login-field"><span>账号</span><div><UserRound size={19}/><input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={60} placeholder="请输入账号" value={username} onChange={event => setUsername(event.target.value)} required disabled={busy}/></div></label>
-          <label className="login-field"><span>密码</span><div><LockKeyhole size={18}/><input name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" maxLength={128} placeholder="请输入密码" value={password} onChange={event => setPassword(event.target.value)} required disabled={busy}/><button className="password-visibility" type="button" onClick={() => setVisible(value => !value)} aria-label={visible ? '隐藏密码' : '显示密码'} aria-pressed={visible}>{visible ? <EyeOff size={19}/> : <Eye size={19}/>}</button></div></label>
+          <label className="login-field"><span>Account</span><div><UserRound size={19}/><input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={60} placeholder="Enter your account" value={username} onChange={event => setUsername(event.target.value)} required disabled={busy}/></div></label>
+          <label className="login-field"><span>Password</span><div><LockKeyhole size={18}/><input name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" maxLength={128} placeholder="Enter your password" value={password} onChange={event => setPassword(event.target.value)} required disabled={busy}/><button className="password-visibility" type="button" onClick={() => setVisible(value => !value)} aria-label={visible ? 'Hide password' : 'Show password'} aria-pressed={visible}>{visible ? <EyeOff size={19}/> : <Eye size={19}/>}</button></div></label>
           {error ? <p className="login-error" role="alert">{error}</p> : message ? <p className="login-message" role="status">{message}</p> : null}
-          <button className="login-submit" disabled={busy || !username.trim() || !password} type="submit">{busy ? <><LoaderCircle size={19} className="login-spinner"/>正在登录…</> : <>登录工作台<ArrowRight size={19}/></>}</button>
+          <button className="login-submit" disabled={busy || !username.trim() || !password} type="submit">{busy ? <><LoaderCircle size={19} className="login-spinner"/>Logging in…</> : <>Log in<ArrowRight size={19}/></>}</button>
         </form>
-        <div className="login-session-note"><ShieldCheck size={16}/><span>门店内部使用 · 登录后 12 小时内有效</span></div>
+        <div className="login-session-note"><ShieldCheck size={16}/><span>Shop use only · Stay logged in for 12 hours</span></div>
       </div>
-      <footer className="login-footer"><Leaf size={13}/><span>让经营简单一点。</span></footer>
+      <footer className="login-footer"><Leaf size={13}/><span>Make work a little easier.</span></footer>
     </section>
   </div>;
 }

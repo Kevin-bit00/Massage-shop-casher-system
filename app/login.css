@@ -2,3 +2,7 @@
 @media(max-width:1050px){.login-story{padding:36px 34px}.login-story h1{font-size:40px;letter-spacing:2px}.login-art{right:-130px;bottom:-85px}.login-form-area{padding-left:40px;padding-right:40px}.login-story-copy{padding-bottom:130px}}
 @media(max-width:700px){.login-page{display:block;background:#f9fbf5}.login-story{display:none}.login-form-area{padding:33px 30px 82px;justify-content:center;min-height:100svh}.login-mobile-brand{position:absolute;top:30px;left:30px;display:flex;align-items:center;gap:10px;color:#54774f}.login-mobile-brand strong{font-size:13px;font-weight:550;letter-spacing:.5px}.login-mobile-brand svg{stroke-width:1.5}.login-form-card{max-width:365px;padding-top:75px}.login-welcome-icon{width:52px;height:52px;margin-bottom:23px}.login-form-card h2{font-size:29px}.login-description{font-size:13px}.login-form-card form{margin-top:29px}.login-field input{font-size:16px}.login-session-note{font-size:10px}.login-footer{bottom:25px}.logout-button{padding:8px 10px;font-size:10px}.logout-button>span{display:none}}
 @media(prefers-reduced-motion:reduce){.login-spinner{animation:none}}
+
+/* Keep English headings short and easy to read. */
+.login-story h1{font-size:clamp(33px,3.6vw,50px);line-height:1.35;letter-spacing:-.7px}.login-story-copy p{letter-spacing:.3px}.login-brand strong{letter-spacing:.5px}.login-brand small{letter-spacing:1px}.login-mobile-brand strong{font-size:12px;letter-spacing:0}
+@media(min-width:701px) and (max-width:1050px){.login-story h1{font-size:36px}}

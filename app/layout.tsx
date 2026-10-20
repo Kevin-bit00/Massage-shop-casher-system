@@ -3,8 +3,8 @@ import "./globals.css";
 import "./login.css";
 
 export const metadata: Metadata = {
-  title: "按摩店 · 收银工作台",
-  description: "店内收银、员工打卡、服务计时与每日工资统计。",
+  title: "Massage Shop · Workspace",
+  description: "A simple workspace for shop sales, staff clock-ins, service timers and daily pay.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <body className="antialiased">{children}</body>
     </html>
   );
