@@ -17,3 +17,6 @@
 
 .chinese-hint{display:inline-block;white-space:nowrap;margin-left:3px;font-weight:inherit}
 @media(max-width:760px){.duration-options button{display:grid;grid-template-columns:20px 1fr;gap:6px 10px;text-align:left}.duration-options button>span{grid-column:2;margin-left:0}.duration-options strong{white-space:nowrap}}
+
+.home-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-pay-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}.quick-pay-buttons button{min-height:76px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:17px;background:#edf5e6;border-color:#b7cea5;color:#285b44}.quick-pay-buttons small{width:100%;font-size:11px;font-weight:400}.payment-hint{margin:0 0 18px}.payment-method{display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:8px 0;color:#76945f;text-align:left;min-height:44px;font-size:12px}.payment-method svg{flex-shrink:0}.payment-input>div{flex-shrink:0}@media(max-width:600px){.home-stats{grid-template-columns:1fr}.payment-input>div{width:55%}}
+@media(max-width:1000px){.close-business{font-size:10px;gap:6px;flex-wrap:wrap;justify-content:center}}@media(max-width:760px){.close-business{width:auto;max-width:180px;border-radius:22px;padding:8px 14px;flex-wrap:nowrap;font-size:12px;gap:7px}}

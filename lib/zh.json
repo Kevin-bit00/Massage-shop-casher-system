@@ -329,5 +329,21 @@
   "Staff sales（员工业绩）": "员工业绩",
   "Sales total": "销售总额",
   "No sales for these dates.": "所选日期内没有订单。",
-  "Staff sales by day": "员工每日业绩"
+  "Staff sales by day": "员工每日业绩",
+  "Reopen today": "重新营业",
+  "Reopen today?": "重新开始今天的营业？",
+  "Saved sales stay unchanged. Use Back to work for staff who are returning.": "已保存的订单保持不变。返回工作的员工请点击“继续上班”。",
+  "Today is open again.": "今天已重新营业。",
+  "Today is already open.": "今天正在营业。",
+  "This staff member is not clocked out.": "这位员工尚未下班。",
+  "Back to work": "继续上班",
+  "Staff member is back at work.": "员工已继续上班。",
+  "This clocks out all staff still at work. All services must finish first. You can reopen today later.": "全部服务结束后才能关店。关店会让在岗员工下班，之后可以重新营业。",
+  "Today is closed. Choose Reopen today to continue taking sales.": "今天已结束营业。点击“重新营业”即可继续接单。",
+  "Full amount": "全额",
+  "Tap Cash or Card to fill the full amount. You can change the amounts below.": "点击现金或刷卡可自动填入全额。下方金额仍可修改或组合付款。",
+  "Cash in full": "全额现金",
+  "Card in full": "全额刷卡",
+  "Transfer（转账） in full": "全额转账",
+  "Today’s work and sales stay saved. Use Back to work if this staff member returns.": "今天的出勤和订单记录会保留。员工返回时可点击“继续上班”。"
 }
