@@ -5,7 +5,7 @@ import "./language.css";
 
 export const metadata: Metadata = {
   title: "Massage Shop · Workspace",
-  description: "A simple workspace for shop sales, staff clock-ins, service timers and daily pay.",
+  description: "A simple workspace for shop sales, staff clock-ins, service timers and staff sales.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
