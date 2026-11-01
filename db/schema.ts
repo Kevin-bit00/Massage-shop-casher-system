@@ -22,3 +22,18 @@ export const shopLoginLimits = sqliteTable('shop_login_limits', {
   attempts: integer('attempts').notNull(),
   resetAt: integer('reset_at').notNull(),
 });
+
+export const shopSnapshots = sqliteTable('shop_snapshots', {
+  id: text('id').primaryKey(),
+  createdAt: integer('created_at').notNull(),
+  kind: text('kind').notNull(),
+  revision: integer('revision').notNull(),
+  meta: text('meta').notNull(),
+  writeToken: text('write_token').notNull(),
+});
+export const shopSnapshotRecords = sqliteTable('shop_snapshot_records', {
+  snapshotId: text('snapshot_id').notNull(),
+  collection: text('collection').notNull(),
+  id: text('id').notNull(),
+  data: text('data').notNull(),
+}, table => [primaryKey({columns:[table.snapshotId,table.collection,table.id]})]);

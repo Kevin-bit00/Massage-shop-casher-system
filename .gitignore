@@ -60,3 +60,8 @@ next-env.d.ts
 
 # Local runtime secrets
 .dev.vars*
+
+# Business data exports are private and must never enter the source repository.
+backups/
+massage-shop-backup-*.json
+sales-????-??-??-????-??-??.csv
