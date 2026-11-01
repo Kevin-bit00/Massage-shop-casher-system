@@ -22,3 +22,5 @@
 @media(max-width:1000px){.close-business{font-size:10px;gap:6px;flex-wrap:wrap;justify-content:center}}@media(max-width:760px){.close-business{width:auto;max-width:180px;border-radius:22px;padding:8px 14px;flex-wrap:nowrap;font-size:12px;gap:7px}}
 
 .service-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.service-controls button{flex:1;min-height:44px;padding:8px 10px;font-size:11px}.pill.paused{background:#fff2d9;color:#936820}.pill.paused i{background:#bb8e32}.technician-card.paused{border-color:#d8c59a}.row-actions{flex-wrap:wrap}.row-actions .service-controls{margin:0;min-width:170px}
+
+.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-trend{margin-top:23px;min-width:0}.trend-chart{width:100%;min-width:0;padding:0 12px}.trend-data{margin:0 24px 22px;border-top:1px solid var(--border);padding-top:14px}.trend-data summary{cursor:pointer;font-size:12px;color:#557c5e}.trend-data .table-wrap{max-height:320px;overflow:auto;margin-top:12px}@media(max-width:600px){.trend-chart{padding:0 4px}.sales-trend .section-head{gap:8px}.trend-data{margin:0 18px 18px}}

@@ -364,5 +364,10 @@
   "This service is already paused.": "该服务已经暂停。",
   "This service is not paused.": "该服务尚未暂停。",
   "This service would run past midnight. Finish it or resume earlier.": "继续后服务会超过午夜，请完成服务或提前继续。",
-  "Past clock-ins and sales cannot be changed or cancelled yet. Finish all services before closing. New services cannot run past midnight. Paused services must be resumed or finished before closing.": "暂不支持修改历史打卡或作废订单。关店前请完成全部服务，暂停中的服务需继续或完成。新服务不能跨越午夜。"
+  "Past clock-ins and sales cannot be changed or cancelled yet. Finish all services before closing. New services cannot run past midnight. Paused services must be resumed or finished before closing.": "暂不支持修改历史打卡或作废订单。关店前请完成全部服务，暂停中的服务需继续或完成。新服务不能跨越午夜。",
+  "Daily sales trend（每日营业额）": "每日营业额趋势",
+  "Tap a point to see the sales for that day. Days without sales show $0.": "点击图上的点查看当天营业额，没有订单的日期显示 $0。",
+  "Daily sales line chart": "每日营业额折线图",
+  "View daily amounts": "查看每日金额",
+  "Date": "日期"
 }
