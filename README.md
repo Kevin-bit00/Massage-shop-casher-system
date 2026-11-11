@@ -1,78 +1,146 @@
-> 2026-11-09 更新：订单可填写必填理由后作废，保留原金额、付款、计时和作废账号／时间。统计（营业额、员工业绩、付款汇总、折线图）排除作废订单，CSV 保留原记录并单列计入营业额及作废信息。已关店和历史订单也可作废，作废不会退款或中断服务。数据与备份已移至设置最底部，默认折叠。
+# Massage Shop Cashier System
 
-> 2026-11-01 数据保护更新：Settings 可下载完整 JSON 备份、查看最近 30 个自动恢复点，并通过密码和 RESTORE 确认恢复。Reports 可导出所选日期订单 CSV。下载仅保存到当前设备；电脑备份需在电脑上下载。详见 [数据备份与恢复](docs/数据备份与恢复.md)。
+A web-based workspace for a single massage shop, designed for a shared iPad and usable on phones and desktop computers. It brings staff attendance, sales, payment records, service timers, receipts, and reports into one place.
 
-> 2026-11-01 更新：确认收款即自动开始计时；支持暂停、继续和提前完成。暂停时技师保持占用，剩余时间不减少；完成后技师立即空闲，收款和业绩不变。收据固定使用英文标签、英文示例项目和付款方式，店名、员工名及自定义项目名保留原始名称。旧的待开始订单仍可手动开始。
+The interface supports instant Chinese–English switching and remembers the language on each device. English labels use simple wording, with Chinese hints for selected terms.
 
-> 2026-10-25 更新：系统不计算或展示任何员工工资、提成、保底或补足。工资由老板自行计算。仅统计员工业绩、营业额和收款方式。
+## Features
 
-# 按摩店收银管理系统
+### Sales and services
 
-适合店内 iPad 使用的网页版第一版。第一版需求与临时口径位于 `docs/`。
+- Create a sale by choosing a service, duration, staff member, and optional extras.
+- Record cash, card, transfer, or split payments. Payment amounts must match the final price.
+- Fill the full amount with one tap on Cash or Card, while keeping all payment amounts editable.
+- Adjust a price with a required reason.
+- Start the service automatically when payment is confirmed.
+- Pause and resume the countdown, or finish a service early. Paused services keep the staff member occupied; finished services make them available again.
+- Preserve timers across page refreshes using server-saved timestamps.
+- Prevent a staff member from taking two services at once.
 
-支持中英文一键切换，在登录页、工作台顶部或「设置 → 语言」中选择，立即生效并在当前浏览器记住。英文使用简单词语，并保留员工业绩、转账等重要中文提示。详见 [中英文切换](docs/中英文切换.md)。
+Payments are recorded manually. The app does not charge bank cards, initiate transfers, or issue refunds.
 
-## 已实现
+### Staff and daily operation
 
-- 门店账号登录：服务端验证、12 小时会话、退出登录、错误提示与登录尝试限流。
-- 营业首页：今日营业额、收款分类、在岗技师、剩余计时、待开始订单。
-- 员工：只填写姓名添加；无个人密码上班、下班；撤回无订单的误打卡。
-- 单项目开单：项目 → 时长 → 技师 → 加价 / 临时改价 → 组合付款。
-- 手工登记现金、刷卡、转账，三种合计必须等于实际收费。
-- 付款后单独点击开始；按服务端开始时间与预计结束时间计时，到时自动恢复空闲，刷新不重置。
-- 日 / 周 / 月 / 半年 / 年报表，含员工每日业绩展开明细。
-- 按出勤日独立计算 `max(实际收费业绩 × 50%, $180)`，再汇总。
-- 结束营业：统一下班、锁定当天、保留汇总与收据补打。
-- 浏览器收据打印，支持组合付款明细及改价说明。
-- 服务端 D1 持久化；整数分金额；原子版本检查防止多页面覆盖和重复接单。
+- Add staff by name, with no individual password needed for clocking in on the shared device.
+- Clock staff in or out, and undo an incorrect clock-in if no sale is linked to it.
+- View available, busy, and paused staff on the home page.
+- Close the day after all services finish, automatically clocking out staff still at work.
+- Reopen the day and let returning staff use Back to work.
 
-## 本地开发
+### Reports and order history
 
-需要 Node.js 22.13+ 与 npm。以下命令在项目根目录下运行：
+- View sales and payment totals for a day, week, month, half-year, or year.
+- View each staff member's sales totals and daily breakdown.
+- See daily sales line charts in weekly and monthly views, including zero-sales days.
+- Export sales as CSV for spreadsheet use.
+- Void a sale through a compact icon, with a mandatory reason. The original order, payment details, service state, void time, and acting account remain recorded.
+- Exclude voided sales from revenue, staff sales, payment summaries, and charts. Voiding does not refund money or stop a service.
+- Void historical or closed-day sales without reopening the day.
+
+The app does **not** calculate wages, commission, guaranteed pay, or payroll. The owner handles staff pay outside the system.
+
+### Receipts
+
+- View, print, and reprint receipts through the browser.
+- Use English receipt labels regardless of the interface language. Custom shop, staff, and service names remain as entered.
+- Mark receipts for voided sales while retaining the original payment record.
+
+Receipts are not tax invoices. Printer compatibility and paper layout still need to be tested with the shop's actual hardware.
+
+### Backups and recovery
+
+- Download a full JSON backup containing shop settings, staff, prices, attendance, orders, and service timers.
+- Keep the latest 30 server safety copies, created before the first change each day, before closing, before voiding, and before restoring.
+- Preview a backup before restoring it. Restoration requires the shop password and the confirmation text `RESTORE`.
+- Validate backup format, shop identity, checksum, records, and financial amounts.
+- Preserve a pre-restore safety copy and reject a restore if another device has updated the records.
+- Access backup tools from a compact, collapsed section at the bottom of Settings.
+
+A restore **replaces** current business records; it does not merge them. CSV exports are for viewing, not for restoring the app.
+
+Downloads go to the device currently using the website. Saving a computer copy requires downloading from that computer; continuous automatic synchronization to a local computer is not configured. Server safety copies share the primary cloud database and do not replace an independent backup. Downloaded backups are unencrypted and should be kept private.
+
+## Technology
+
+- React 19 and Vinext, using Next.js-style application routes
+- Cloudflare Workers for server-side requests
+- Cloudflare D1 for persistent business records and login sessions
+- Recharts for sales charts
+- Zod for backup validation
+- Drizzle for database schema and migrations
+- Node.js tests for business rules, authentication, backups, persistence, and reporting
+
+Money is stored as integer cents. Database writes use atomic batches and revision checks to prevent concurrent pages from overwriting newer records.
+
+## Local development
+
+Use Node.js 24 and npm. Run these commands from the project root:
 
 ```sh
 npm run install:ci
-npm run test
+npm test
 npm run typecheck
 npm run build
 ```
 
-第一次本地运行，依次应用数据库迁移（每个迁移仅一次）：
+The build creates `dist/server/wrangler.json`. For a new local database, apply the migrations in order, once each:
 
 ```sh
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_white_ogun.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_flowery_toad_men.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_spooky_magdalene.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_far_tomas.sql
+```
+
+Configure the login variables below, then start the built preview:
+
+```sh
 npm start
 ```
 
-浏览器访问终端显示的本地地址。若继续开发可运行 `npm run dev`，使用相同的本地数据库。
+Open the local URL printed in the terminal. For continued development, `npm run dev` uses the same local database storage. Local preview data is separate from production data.
 
-登录功能需要配置 `SHOP_LOGIN_USERNAME` 与 `SHOP_LOGIN_PASSWORD_HASH`。线上使用 Sites 的运行时密钥；本地开发使用未提交的 `.dev.vars`（构建后预览放在 `dist/server/.dev.vars`）。密码校验格式由 `lib/shop-auth.mjs` 的 `passwordVerifier()` 生成，为带随机盐的 PBKDF2-SHA256 校验值，不是明文密码。不要将真实账号密码或校验值提交到 Git。
+### Login configuration
 
-## 数据与访问
+Set these server-side variables:
 
-线上私有网站使用平台店主访问权限，并新增门店账号登录；店内可以共用一台已登录的 iPad，员工打卡不需要个人密码。**门店共用登录不等于店内角色隔离**。独立的老板 / 店长 / 员工身份和改价验证尚待用户确定，当前只适合由获授权的店主监督试用。
+| Variable | Purpose |
+| --- | --- |
+| `SHOP_LOGIN_USERNAME` | The shared shop account name |
+| `SHOP_LOGIN_PASSWORD_HASH` | A salted password verifier generated by `passwordVerifier()` in `lib/shop-auth.mjs` |
 
-登录会话采用 32 字节随机凭证，仅其 SHA-256 摘要保存在数据库。浏览器凭证使用 HttpOnly、SameSite=Strict、线上 Secure 的 Cookie，12 小时后到期；退出时从服务端删除该会话。未登录 / 伪造 / 到期 / 已退出的会话不能读取或修改营业数据。登录接口对每分钟的尝试次数设限。账号密码不存入 localStorage。
+Production values belong in Sites runtime secrets. Local development uses an ignored `.dev.vars` file; the built Wrangler preview reads `dist/server/.dev.vars`. Never commit real passwords, password verifiers, session tokens, database files, or business backups.
 
-正式记录保存于云端数据库，不存入浏览器 localStorage。员工、项目、出勤与订单逐条保存；当次写入以事务和版本号保护。计时状态由持久化时间戳决定，不依赖页面定时器持续运行。断网时暂停写操作，恢复后重新获取数据。线上与本地预览数据库相互独立，本地测试数据不会发布。
+The password verifier uses PBKDF2-SHA256 with a random salt. Login sessions expire after 12 hours, use HttpOnly and SameSite=Strict cookies with Secure enabled over HTTPS, and are revoked server-side on logout. The server stores session-token digests rather than the browser's raw token. Login attempts are rate-limited.
 
-第一版读取完整店铺记录以计算报表，后续数据量增大时需增加按日期分页查询。自动备份、恢复演练、订单作废 / 纠错、角色验证和实际打印机测试尚未完成，不能将本次交付视为已完成正式营业验收。
+## Hosting, data, and access
 
-## 暂定口径与边界
+The existing deployment is hosted through Sites with a D1 binding named `DB`, declared in `.openai/hosting.json`. A public GitHub repository makes the source code visible; it does not make the deployed shop website or its database public.
 
-详见 [第一版需求](docs/需求说明-v1.md) 和 [临时口径与验收](docs/实现口径与验收.md)。这些是待确认的实现选择，不是用户已经确认的业务规则。
+The current site has platform-level private access plus a shared shop login. Separate owner, manager, and staff permissions are not implemented. Business records are stored in the cloud, not solely in browser storage. Internet access is required to save changes.
 
-- 时区暂用 Australia/Sydney，币种 AUD。
-- 暂用周一至周日、自然月、1–6 月 / 7–12 月、自然年。
-- 每单一项目一技师，已付款待开始订单会占用该技师，防止重复安排。
-- 改价暂要求说明；权限暂由店主私有访问承担，无独立店内身份验证。
-- 跨日开单 / 开始被阻止；有进行中或待开始订单时不能关店。
-- 全天班下班后当天不再打卡；已有订单的出勤不能撤回。
-- 不实现退款、提前结束、延长时间、作废、历史修改。
-- 收据不是税务发票，不包含尚未提供的 ABN / GST 信息。
+Deployment uses the Sites build, source synchronization, and publication workflow. Local test databases, runtime secrets, and business-data exports must stay outside deployment archives and Git history.
 
-需求基线日期：2026 年 10 月 18 日。
+## Business rules and current limits
 
-2026-10-25 收款及营业更新：Cash / Card 一键填入全额，金额仍可编辑及组合付款。主页不再展示营业额和收款汇总，请在 Reports 查看。关店后可重新营业；返回的员工需点击“继续上班”，保留原下班时间及返回时间，所有已保存订单继续计入当天报表。
+- Currency: AUD. Business dates and times: `Australia/Sydney`.
+- Weeks run Monday–Sunday. Months and years use calendar periods; half-years are January–June and July–December.
+- Each sale contains one service assigned to one staff member.
+- New services and resumed countdowns cannot extend past midnight under the current rules.
+- Active, paused, and legacy waiting services must finish before closing.
+- Legacy paid-but-not-started orders can still be started manually.
+- Voiding adjusts reporting only; it retains the original payment record and does not perform a refund.
+- Staff deactivation, service extensions, dedicated refund records, daily cash reconciliation, and comprehensive role permissions remain future work.
+- Reports currently load the full shop dataset; larger installations will need date-based queries and pagination.
+
+## Additional documentation
+
+The following documents are in Chinese. Older requirements describe the original scope; later dated updates and the current implementation take precedence.
+
+- [Original requirements](docs/需求说明-v1.md)
+- [Implementation rules and acceptance notes](docs/实现口径与验收.md)
+- [Chinese–English language switching](docs/中英文切换.md)
+- [Shop login](docs/门店登录.md)
+- [Data backups and recovery](docs/数据备份与恢复.md)
+
+Original requirements: October 18, 2026. README updated: November 11, 2026.
