@@ -26,6 +26,6 @@ export async function POST(request:Request) {
     const state=transition(current.state,{...body.action,actor:session.username},Date.now());
     const db=env.DB;
     if(!db) throw new Error('Shop data is not set up yet.');
-    return Response.json(await saveShop(db,current,state,{close:body.action.type==='close',voidSale:body.action.type==='void'}),{headers});
+    return Response.json(await saveShop(db,current,state,{close:body.action.type==='close',voidSale:body.action.type==='void',refund:body.action.type==='refund'}),{headers});
   } catch(error) {return Response.json({error:error instanceof Error?error.message:'Could not save. Refresh and check Sales before trying again.'},{status:400,headers});}
 }

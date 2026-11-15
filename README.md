@@ -17,7 +17,7 @@ The interface supports instant Chinese–English switching and remembers the lan
 - Preserve timers across page refreshes using server-saved timestamps.
 - Prevent a staff member from taking two services at once.
 
-Payments are recorded manually. The app does not charge bank cards, initiate transfers, or issue refunds.
+Payments are recorded manually. The app does not charge bank cards, initiate transfers, or send refunds. Record a refund only after returning the money through cash, your card terminal, or your bank.
 
 ### Staff and daily operation
 
@@ -39,6 +39,18 @@ Payments are recorded manually. The app does not charge bank cards, initiate tra
 
 The app does **not** calculate wages, commission, guaranteed pay, or payroll. The owner handles staff pay outside the system.
 
+### Refunds
+
+- Use the compact refund icon next to an order to record a full or partial refund.
+- Enter the amount, return method, and a mandatory reason, then confirm that the money has already been returned outside the app.
+- Preserve the original order and payment details, with a separate refund history containing amount, method, reason, time, and acting account.
+- Prevent duplicate submissions and refunds above the remaining original amount.
+- Allow refunds on historical and closed-day orders. Refunds adjust the original sale date's net revenue and staff sales, while retaining the actual refund date in the audit history.
+- Subtract refunds from the payment method used to return the money. A method's net amount can be negative when the return method differs from the original payment method.
+- Do not combine voids and refunds: voided orders cannot be refunded, and refunded orders cannot be voided.
+- Keep services running or paused as before; recording a refund does not change service timers.
+- Include refund records in English receipts, CSV exports, and full backups, with a safety copy before recording each refund.
+
 ### Receipts
 
 - View, print, and reprint receipts through the browser.
@@ -50,7 +62,7 @@ Receipts are not tax invoices. Printer compatibility and paper layout still need
 ### Backups and recovery
 
 - Download a full JSON backup containing shop settings, staff, prices, attendance, orders, and service timers.
-- Keep the latest 30 server safety copies, created before the first change each day, before closing, before voiding, and before restoring.
+- Keep the latest 30 server safety copies, created before the first change each day, before closing, before voiding, before recording a refund, and before restoring.
 - Preview a backup before restoring it. Restoration requires the shop password and the confirmation text `RESTORE`.
 - Validate backup format, shop identity, checksum, records, and financial amounts.
 - Preserve a pre-restore safety copy and reject a restore if another device has updated the records.
@@ -130,7 +142,7 @@ Deployment uses the Sites build, source synchronization, and publication workflo
 - Active, paused, and legacy waiting services must finish before closing.
 - Legacy paid-but-not-started orders can still be started manually.
 - Voiding adjusts reporting only; it retains the original payment record and does not perform a refund.
-- Staff deactivation, service extensions, dedicated refund records, daily cash reconciliation, and comprehensive role permissions remain future work.
+- Staff deactivation, service extensions, daily cash reconciliation, and comprehensive role permissions remain future work.
 - Reports currently load the full shop dataset; larger installations will need date-based queries and pagination.
 
 ## Additional documentation
@@ -143,4 +155,4 @@ The following documents are in Chinese. Older requirements describe the original
 - [Shop login](docs/门店登录.md)
 - [Data backups and recovery](docs/数据备份与恢复.md)
 
-Original requirements: October 18, 2026. README updated: November 11, 2026.
+Original requirements: October 18, 2026. README updated: November 16, 2026.
