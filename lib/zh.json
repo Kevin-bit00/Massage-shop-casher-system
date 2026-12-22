@@ -467,5 +467,7 @@
   "Backup refund amounts are invalid.": "备份中的退款金额无效。",
   "Backup refund records are invalid.": "备份中的退款记录无效。",
   "Before refund": "退款前备份",
-  "The server keeps the latest 30 safety copies: before the first change each day, before closing, before voiding, before refunds and before restoring. These are in the same cloud database; download a separate copy for independent protection.": "服务器保留最近 30 个恢复点：每天首次操作前、关店前、作废前、退款前及恢复前创建。恢复点在同一个云端数据库中，请另行下载独立保存。"
+  "The server keeps the latest 30 safety copies: before the first change each day, before closing, before voiding, before refunds and before restoring. These are in the same cloud database; download a separate copy for independent protection.": "服务器保留最近 30 个恢复点：每天首次操作前、关店前、作废前、退款前及恢复前创建。恢复点在同一个云端数据库中，请另行下载独立保存。",
+  "Bookings": "顾客预约",
+  "View customer bookings and help customers book a time.": "查看顾客预约，或为顾客手动预约。"
 }

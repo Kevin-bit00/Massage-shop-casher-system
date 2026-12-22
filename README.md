@@ -156,3 +156,12 @@ The following documents are in Chinese. Older requirements describe the original
 - [Data backups and recovery](docs/数据备份与恢复.md)
 
 Original requirements: October 18, 2026. README updated: November 16, 2026.
+
+
+## Connected appointments
+
+The cashier's **Bookings** page and the customer booking website use the booking Site's existing D1 `bookings` table. Staff can add, list and cancel bookings. Public APIs return available times and the submitted booking receipt only; customer names and phone numbers require owner identity or the server-only integration key. The cashier proxy also requires a valid shop login. Cancellation retains the record and frees the time. Creating a booking does not create a paid sale.
+
+Runtime secret `BOOKING_LINK_KEY` must match on both Sites. The cashier optionally uses `BOOKING_PLATFORM_TOKEN` for platform service access. Neither secret belongs in client code, source control, exports or backups. Existing shop login secrets are unchanged.
+
+Appointments stay in the booking Site database and are separate from cashier backup/restore. Use **Bookings → Booking data → Download bookings** for a complete appointment JSON export, including cancelled bookings. The original owner dashboard at `/manage` remains restricted to the studio owner. Current sample opening hours, services, 28-day horizon and one-customer capacity are preserved; these need the owner's real shop details before regular customer use.

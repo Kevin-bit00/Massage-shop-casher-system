@@ -1,4 +1,5 @@
 'use client';
+import Appointments from './appointments.jsx';
 import { useState, useEffect, useRef } from 'react';
 import { LayoutDashboard, Receipt, Users, ChartNoAxesCombined, Settings, ArrowUpRight, Plus, Check, Timer, Banknote, CreditCard, Landmark, Printer, ArrowLeft, Leaf, X, Lock, RefreshCw, CalendarDays, ChevronRight, CircleHelp, LogOut, Ban, RotateCcw } from 'lucide-react';
 import { displayName } from '../lib/display-names.mjs';
@@ -17,7 +18,7 @@ const clock = (value, locale = 'en') => value ? new Date(value).toLocaleTimeStri
 const dateLabel = (value, locale = 'en') => new Date(value + 'T12:00:00Z').toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-AU', { timeZone: 'UTC', month: 'long', day: 'numeric', weekday: 'long' });
 const paymentNames = { cash: 'Cash', card: 'Card', transfer: 'Transfer（转账）' };
 const labels = { idle: 'Ready', busy: 'Busy', paused: 'Paused', waiting: 'Paid · Not started', absent: 'Not in today', off: 'Clocked out' };
-const navigation = [['home', 'Home', LayoutDashboard], ['sale', 'New sale', Plus], ['staff', 'Staff', Users], ['orders', 'Sales', Receipt], ['reports', 'Reports', ChartNoAxesCombined], ['settings', 'Settings', Settings]];
+const navigation = [['home', 'Home', LayoutDashboard], ['sale', 'New sale', Plus], ['staff', 'Staff', Users], ['appointments', 'Bookings', CalendarDays], ['orders', 'Sales', Receipt], ['reports', 'Reports', ChartNoAxesCombined], ['settings', 'Settings', Settings]];
 function Term({ children }) {
     const { t, locale } = useLanguage();
     return String(children ?? '').split(/(（[^）]+）)/g).map((part, index) => part.startsWith('（') ? <span key={index} className="chinese-hint" lang="zh-CN">{part}</span> : part);
@@ -167,10 +168,11 @@ function Workspace({ onSessionExpired, onLogout }) {
             if (!await onLogout())
                 setError('Could not log out. Check your connection and try again.');
         }} aria-label={t("Log out")}><LogOut size={16}/><span>{t("Log out")}</span></button></div></header>
-    <main><div className="page-heading"><div><div className="eyebrow">{t(dateLabel(today, locale))} <span>{t("· SYDNEY")}</span></div><h1>{t(tab === 'home' ? 'A calmer day at work.' : navigation.find(n => n[0] === tab)?.[1])}</h1><p>{t(tab === 'home' ? 'Care for your customers. Keep track of your day.' : tab === 'sale' ? 'Choose a service, time and staff member. Record payment before starting.' : tab === 'staff' ? 'Clock staff in or out（上下班打卡）. No staff password is needed.' : tab === 'orders' ? 'Find saved sales, payment details and receipts.' : tab === 'reports' ? 'See total sales, payment details and staff sales.' : 'Set your shop name, staff and service prices.')}</p></div>{t(tab === 'home' && <button className="primary large" disabled={!canOperate || !idle.length} onClick={openSale}><Plus size={20}/>{t("New sale")}</button>)}</div>
+    <main><div className="page-heading"><div><div className="eyebrow">{t(dateLabel(today, locale))} <span>{t("· SYDNEY")}</span></div><h1>{t(tab === 'home' ? 'A calmer day at work.' : navigation.find(n => n[0] === tab)?.[1])}</h1><p>{t(tab === 'home' ? 'Care for your customers. Keep track of your day.' : tab === 'sale' ? 'Choose a service, time and staff member. Record payment before starting.' : tab === 'staff' ? 'Clock staff in or out（上下班打卡）. No staff password is needed.' : tab === 'appointments' ? 'View customer bookings and help customers book a time.' : tab === 'orders' ? 'Find saved sales, payment details and receipts.' : tab === 'reports' ? 'See total sales, payment details and staff sales.' : 'Set your shop name, staff and service prices.')}</p></div>{t(tab === 'home' && <button className="primary large" disabled={!canOperate || !idle.length} onClick={openSale}><Plus size={20}/>{t("New sale")}</button>)}</div>
     {t(error && <div className="alert error" role="alert">{t(error)}<button onClick={() => { load(); }}>{t("Refresh")}</button></div>)}
     {t(!connected && <div className="alert error">{t("The latest data is not available. Payments and clock-ins are paused until you reconnect.")}</div>)}
     {t(closed && <div className="alert success"><Check size={18}/>{t("Today is closed. You can still void incorrect sales with a reason. Download a full backup in Settings or choose Reopen today to continue taking sales.")}</div>)}
+    {tab === 'appointments' && <Appointments today={today} locale={locale}/>}
     {t(tab === 'home' && <>
       <div className="stats-grid home-stats"><Stat title={t("Staff at work")} value={<>{onDuty.length}<em>{t(" staff")}</em></>} caption={t(`${idle.length}  ready · ${active.length} busy`)} icon={Users}/><Stat title={t("Services running")} value={<>{active.length}<em>{t(" services")}</em></>} caption={t(waiting.length ? `${waiting.length} paid, waiting to start` : 'Services finish when time is up')} icon={Timer}/><Stat title={t("Services done")} value={todayOrders.filter(o => serviceKind(o,now) === 'completed').length} caption={t("Finished today")} icon={ChartNoAxesCombined}/></div>
       {t(!state.employees.length && <div className="welcome-strip"><div className="welcome-icon"><Leaf size={28}/></div><div><h3>{t("Welcome to your shop")}</h3><p>{t("Add staff, check the sample prices, then clock in today’s team.")}</p></div><button className="secondary" onClick={() => setTab('settings')}>{t("Set up shop")}<ArrowUpRight size={17}/></button></div>)}
