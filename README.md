@@ -172,3 +172,10 @@ Appointments stay in the booking Site database and are separate from cashier bac
 Serenity Massage Studio's booking website reads `/api/booking-catalog`, a public, menu-only endpoint. Every duration and extra-charge option in Settings appears on the booking site. Customer and staff menus refresh every 30 seconds; opening or reloading reads current settings. Menu edits require a fresh price review before a new appointment is confirmed. Existing appointment titles, selected extras, durations and prices remain as originally confirmed. Custom names are shown as entered.
 
 The endpoint never publishes attendance, staff, sales, payment records, customer records or login settings. Booking data remains in the booking Site's database.
+
+
+## Simple cashier interface
+
+Home and New sale are now one **Checkout** screen. Staff availability and running timers appear above the service, duration, staff and payment controls. The six navigation buttons keep their text labels at tablet and phone sizes. Larger text and touch targets, stronger contrast and a plain layout replace decorative cards, slogans and setup commentary.
+
+Cash/Card shortcuts and editable payment amounts remain available. Price edits are under **Change price** and still require a reason. Payment confirmation, service pause/resume/finish, voids, refunds, English-only receipts, reports, bilingual controls, appointments and collapsed backups retain their existing business behavior. No database migration or changes to saved records are needed for this interface update.

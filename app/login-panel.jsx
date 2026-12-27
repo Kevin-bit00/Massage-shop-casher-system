@@ -76,27 +76,17 @@ export default function LoginPanel({ message, onLogin }) {
         }
     }
     return <div className="login-page"><div className="login-language"><LanguageSwitch /></div>
-    <section className="login-story" aria-label={t("Massage Shop workspace")}>
-      <div className="login-brand"><span><Leaf size={25}/></span><div><strong>{t("Massage Shop")}</strong><small>{t("Shop workspace")}</small></div></div>
-      <div className="login-story-copy"><span className="login-eyebrow">{t("A CALMER WAY TO WORK")}</span><h1>{t("A calmer day,")}<br />{t("one step at a time.")}</h1><p>{t("Care for your customers.")}<br />{t("Keep track of your day.")}</p></div>
-      <div className="login-art" aria-hidden="true"><div className="login-orbit orbit-one"/><div className="login-orbit orbit-two"/><div className="login-orbit orbit-three"/><Leaf size={150} strokeWidth={.8}/></div>
-      <div className="login-story-footer"><span />{t("Your shop. Your peace of mind.")}</div>
-    </section>
     <section className="login-form-area">
-      <div className="login-mobile-brand"><Leaf size={25}/><strong>{t("Massage Shop \u00B7 Workspace")}</strong></div>
-      <div className="login-form-card">
-        <div className="login-welcome-icon"><LockKeyhole size={24} strokeWidth={1.5}/></div>
-        <span className="login-eyebrow">{t("WELCOME BACK")}</span>
-        <h2>{t("Welcome back")}</h2><p className="login-description">{t("Log in to start your day.")}</p>
+      <div className="login-form-card"><h1>Serenity Massage Studio</h1><h2>{t('Log in')}</h2>
         <form method="post" onSubmit={submit}>
           <label className="login-field"><span>{t("Account")}</span><div><UserRound size={19}/><input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={60} placeholder={t("Enter your account")} value={username} onChange={event => setUsername(event.target.value)} required disabled={busy}/></div></label>
           <label className="login-field"><span>{t("Password")}</span><div><LockKeyhole size={18}/><input name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" maxLength={128} placeholder={t("Enter your password")} value={password} onChange={event => setPassword(event.target.value)} required disabled={busy}/><button className="password-visibility" type="button" onClick={() => setVisible(value => !value)} aria-label={t(visible ? 'Hide password' : 'Show password')} aria-pressed={visible}>{t(visible ? <EyeOff size={19}/> : <Eye size={19}/>)}</button></div></label>
           {t(error ? <p className="login-error" role="alert">{t(error)}</p> : message ? <p className="login-message" role="status">{t(message)}</p> : null)}
-          <button className="login-submit" disabled={busy || !username.trim() || !password} type="submit">{t(busy ? <><LoaderCircle size={19} className="login-spinner"/>{t("Logging in\u2026")}</> : <>{t("Log in")}<ArrowRight size={19}/></>)}</button>
+          <button className="login-submit" disabled={busy || !username.trim() || !password} type="submit">{t(busy ? <><LoaderCircle size={19} className="login-spinner"/>{t("Logging in\u2026")}</> : <>{t("Log in")}</>)}</button>
         </form>
-        <div className="login-session-note"><ShieldCheck size={16}/><span>{t("Shop use only \u00B7 Stay logged in for 12 hours")}</span></div>
+
       </div>
-      <footer className="login-footer"><Leaf size={13}/><span>{t("Make work a little easier.")}</span></footer>
+
     </section>
   </div>;
 }
