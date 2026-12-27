@@ -164,4 +164,11 @@ The cashier's **Bookings** page and the customer booking website use the booking
 
 Runtime secret `BOOKING_LINK_KEY` must match on both Sites. The cashier optionally uses `BOOKING_PLATFORM_TOKEN` for platform service access. Neither secret belongs in client code, source control, exports or backups. Existing shop login secrets are unchanged.
 
-Appointments stay in the booking Site database and are separate from cashier backup/restore. Use **Bookings → Booking data → Download bookings** for a complete appointment JSON export, including cancelled bookings. The original owner dashboard at `/manage` remains restricted to the studio owner. Current sample opening hours, services, 28-day horizon and one-customer capacity are preserved; these need the owner's real shop details before regular customer use.
+Appointments stay in the booking Site database and are separate from cashier backup/restore. Use **Bookings → Booking data → Download bookings** for a complete appointment JSON export, including cancelled bookings. The original owner dashboard at `/manage` remains restricted to the studio owner. The booking site's hours, 28-day horizon and one-customer capacity are unchanged. Service names, duration choices, prices and extras now come directly from cashier Settings.
+
+
+### Service menu synchronization
+
+Serenity Massage Studio's booking website reads `/api/booking-catalog`, a public, menu-only endpoint. Every duration and extra-charge option in Settings appears on the booking site. Customer and staff menus refresh every 30 seconds; opening or reloading reads current settings. Menu edits require a fresh price review before a new appointment is confirmed. Existing appointment titles, selected extras, durations and prices remain as originally confirmed. Custom names are shown as entered.
+
+The endpoint never publishes attendance, staff, sales, payment records, customer records or login settings. Booking data remains in the booking Site's database.
