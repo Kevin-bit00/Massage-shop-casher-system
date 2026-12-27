@@ -39,3 +39,5 @@
 .booking-panel{font-size:16px}.booking-panel .field,.booking-panel .fine,.booking-panel button,.booking-panel summary{font-size:14px}.booking-panel input{font-size:16px}.booking-panel select{appearance:none;padding:12px 36px 12px 12px;border:1px solid #ccd8cb;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2327634d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat}@media(max-width:760px){.sidebar nav{grid-template-columns:repeat(7,minmax(0,1fr))}.booking-panel{padding:18px}.booking-panel .section-head{padding:0 0 16px}}
 
 .booking-extra{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}.booking-extra input{width:20px;height:20px;accent-color:#27634d}
+
+.home-checkout{margin-top:26px;scroll-margin-top:24px}.home-checkout>.section-head{padding-left:0;padding-right:0}.home-checkout>.section-head h2{font-size:20px}.home-checkout>.steps{margin-top:12px}@media(max-width:760px){.sidebar nav{grid-template-columns:repeat(6,minmax(0,1fr))}}

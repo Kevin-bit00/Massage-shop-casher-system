@@ -176,4 +176,7 @@ The endpoint never publishes attendance, staff, sales, payment records, customer
 
 ## Interface
 
-The original green workspace layout is retained, with separate Home and New sale pages. Promotional slogans have been removed from the home page, sign-in page and footer. Operational descriptions, payment controls and all business behavior remain available.
+The original green workspace layout is retained, with staff status and New sale together on Home. Promotional slogans have been removed from the home page, sign-in page and footer. Operational descriptions, payment controls and all business behavior remain available.
+
+
+Home now includes the existing New sale form below the staff dashboard, followed by recent sales. The separate New sale navigation item has been removed. New sale buttons scroll to and clear the form on the same page; confirmed payment returns the view to staff status. The original green styling and all payment/service behavior are retained.
